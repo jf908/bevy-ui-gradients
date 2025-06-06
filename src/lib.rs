@@ -1,12 +1,12 @@
 mod render;
 
-use bevy::app::{App, Plugin};
-use bevy::color::{Color, Srgba};
-use bevy::ecs::component::Component;
-use bevy::math::Vec2;
-use bevy::prelude::ReflectDefault;
-use bevy::utils::default;
-use bevy::{reflect::Reflect, ui::Val};
+use bevy_app::{App, Plugin};
+use bevy_color::{Color, Srgba};
+use bevy_ecs::component::Component;
+use bevy_math::Vec2;
+use bevy_reflect::{Reflect, std_traits::ReflectDefault};
+use bevy_ui::Val;
+use bevy_utils::default;
 use core::{f32, f32::consts::TAU};
 use render::{build_gradients_renderer, finish_gradients_renderer};
 

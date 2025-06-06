@@ -5,42 +5,40 @@ use core::{
 };
 
 use crate::*;
-use bevy::{
-    app::App,
-    asset::*,
-    color::{ColorToComponents, LinearRgba},
-    ecs::{
-        component::Component,
-        entity::Entity,
-        query::{AnyOf, With},
-        resource::Resource,
-        schedule::IntoScheduleConfigs,
-        system::{
-            lifetimeless::{Read, SRes},
-            *,
-        },
-        world::{FromWorld, World},
+use bevy_app::App;
+use bevy_asset::*;
+use bevy_color::{ColorToComponents, LinearRgba};
+use bevy_ecs::{
+    component::Component,
+    entity::Entity,
+    query::{AnyOf, With},
+    resource::Resource,
+    schedule::IntoScheduleConfigs,
+    system::{
+        lifetimeless::{Read, SRes},
+        *,
     },
-    image::BevyDefault,
-    math::{
-        FloatOrd, Mat4, Rect, Vec2, Vec3, Vec3Swizzles, Vec4Swizzles,
-        ops::{cos, sin},
-    },
-    render::{
-        Extract, ExtractSchedule, Render, RenderApp, RenderSet,
-        render_phase::*,
-        render_resource::{binding_types::uniform_buffer, *},
-        renderer::{RenderDevice, RenderQueue},
-        sync_world::{MainEntity, TemporaryRenderEntity},
-        view::*,
-    },
-    sprite::BorderRect,
-    transform::prelude::GlobalTransform,
-    ui::{
-        CalculatedClip, ComputedNode, ComputedNodeTarget, ExtractedUiItem, ExtractedUiNode,
-        ExtractedUiNodes, NodeType, RenderUiSystem, ResolvedBorderRadius, TransparentUi,
-        UiAntiAlias, UiCameraMap, UiCameraView, extract_uinode_background_colors, shader_flags,
-    },
+    world::{FromWorld, World},
+};
+use bevy_image::BevyDefault;
+use bevy_math::{
+    FloatOrd, Mat4, Rect, Vec2, Vec3, Vec3Swizzles, Vec4Swizzles,
+    ops::{cos, sin},
+};
+use bevy_render::{
+    Extract, ExtractSchedule, Render, RenderApp, RenderSet,
+    render_phase::*,
+    render_resource::{binding_types::uniform_buffer, *},
+    renderer::{RenderDevice, RenderQueue},
+    sync_world::{MainEntity, TemporaryRenderEntity},
+    view::*,
+};
+use bevy_sprite::BorderRect;
+use bevy_transform::prelude::GlobalTransform;
+use bevy_ui::{
+    CalculatedClip, ComputedNode, ComputedNodeTarget, ExtractedUiItem, ExtractedUiNode,
+    ExtractedUiNodes, NodeType, RenderUiSystem, ResolvedBorderRadius, TransparentUi, UiAntiAlias,
+    UiCameraMap, UiCameraView, extract_uinode_background_colors, shader_flags,
 };
 use bytemuck::{Pod, Zeroable};
 

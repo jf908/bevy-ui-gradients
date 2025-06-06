@@ -10,5 +10,19 @@ readme = "README.md"
 repository = "https://github.com/ickshonpe/bevy-ui-gradients"
 
 [dependencies]
-bevy = { version = "0.16", features = ["bevy_asset", "bevy_sprite", "bevy_ui"] }
+bevy_app = "0.16"
+bevy_asset = "0.16"
+bevy_color = "0.16"
+bevy_ecs = "0.16"
+bevy_image = "0.16"
+bevy_math = "0.16"
+bevy_reflect = "0.16"
+bevy_render = "0.16"
+bevy_sprite = "0.16"
+bevy_transform = "0.16"
+bevy_ui = "0.16"
+bevy_utils = "0.16"
 bytemuck = "1.7"
+
+[dev-dependencies]
+bevy = "0.16"
