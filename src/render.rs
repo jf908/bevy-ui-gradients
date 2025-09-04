@@ -20,7 +20,7 @@ use bevy_ecs::{
     },
     world::{FromWorld, World},
 };
-use bevy_image::BevyDefault;
+// use bevy_image::BevyDefault;
 use bevy_math::{
     FloatOrd, Mat4, Rect, Vec2, Vec3, Vec3Swizzles, Vec4Swizzles,
     ops::{cos, sin},
@@ -166,7 +166,7 @@ pub fn compute_gradient_line_length(angle: f32, size: Vec2) -> f32 {
 #[derive(Clone, Copy, Hash, PartialEq, Eq)]
 pub struct UiGradientPipelineKey {
     anti_alias: bool,
-    pub hdr: bool,
+    pub texture_format: TextureFormat,
 }
 
 impl SpecializedRenderPipeline for GradientPipeline {
@@ -224,7 +224,7 @@ impl SpecializedRenderPipeline for GradientPipeline {
                 shader_defs,
                 entry_point: "fragment".into(),
                 targets: vec![Some(ColorTargetState {
-                    format: TextureFormat::Bgra8UnormSrgb,
+                    format: key.texture_format,
                     blend: Some(BlendState::ALPHA_BLENDING),
                     write_mask: ColorWrites::ALL,
                 })],
@@ -596,14 +596,17 @@ pub fn queue_gradient(
     gradients_pipeline: Res<GradientPipeline>,
     mut pipelines: ResMut<SpecializedRenderPipelines<GradientPipeline>>,
     mut transparent_render_phases: ResMut<ViewSortedRenderPhases<TransparentUi>>,
-    mut render_views: Query<(&UiCameraView, Option<&UiAntiAlias>), With<ExtractedView>>,
+    mut render_views: Query<
+        (&UiCameraView, Option<&UiAntiAlias>, &ViewTarget),
+        With<ExtractedView>,
+    >,
     camera_views: Query<&ExtractedView>,
     pipeline_cache: Res<PipelineCache>,
     draw_functions: Res<DrawFunctions<TransparentUi>>,
 ) {
     let draw_function = draw_functions.read().id::<DrawGradientFns>();
     for (index, gradient) in extracted_gradients.items.iter().enumerate() {
-        let Ok((default_camera_view, ui_anti_alias)) =
+        let Ok((default_camera_view, ui_anti_alias, view_target)) =
             render_views.get_mut(gradient.extracted_camera_entity)
         else {
             continue;
@@ -623,7 +626,7 @@ pub fn queue_gradient(
             &gradients_pipeline,
             UiGradientPipelineKey {
                 anti_alias: matches!(ui_anti_alias, None | Some(UiAntiAlias::On)),
-                hdr: view.hdr,
+                texture_format: view_target.out_texture_format(),
             },
         );
 
